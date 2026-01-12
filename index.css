@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-padding-top: 100px;
+  }
+  body {
+    @apply bg-slate-50 text-slate-900;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/65 backdrop-blur-2xl border border-white/50 shadow-[0_4px_30px_rgba(0,0,0,0.05)];
+  }
+  .glow-text {
+    text-shadow: 0 0 30px rgba(250, 204, 21, 0.5);
+  }
+}
