@@ -22,7 +22,6 @@ export default {
         'float': 'float 6s ease-in-out infinite',
         'shimmer': 'shimmer 2s linear infinite',
         'gradient-xy': 'gradient-xy 3s ease infinite',
-        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
       },
       keyframes: {
         float: {
@@ -42,10 +41,6 @@ export default {
             'background-size': '200% 200%',
             'background-position': 'right center'
           }
-        },
-        fadeInUp: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
         }
       }
     },
