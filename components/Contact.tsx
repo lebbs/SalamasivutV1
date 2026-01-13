@@ -17,19 +17,29 @@ const Contact: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormStatus('submitting');
-    
-    // Simulate API call/Network delay
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    setFormStatus('success');
-    setFormData({ name: '', email: '', type: 'Spark', message: '' });
+
+    try {
+      const response = await fetch('/api/send-email', {
+        method: 'POST',
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) throw new Error('Failed to send email');
+
+      setFormStatus('success');
+      setFormData({ name: '', email: '', type: 'Spark', message: '' });
+    } catch (error) {
+      console.error(error);
+      alert('Failed to send message. Please try again.');
+      setFormStatus('idle');
+    }
   };
 
   return (
     <section id="contact" className="py-16 relative">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16">
-          
+
           {/* Contact Info */}
           <div>
             <h2 className="text-3xl lg:text-4xl font-display font-bold text-slate-900 mb-6">
@@ -49,7 +59,7 @@ const Contact: React.FC = () => {
                   <p className="text-slate-600">hello@salamasivut.agency</p>
                 </div>
               </div>
-              
+
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 shadow-sm">
                   <Phone className="text-blue-500" size={24} />
@@ -79,17 +89,17 @@ const Contact: React.FC = () => {
             {formStatus === 'success' ? (
               <div className="w-full flex flex-col items-center justify-center text-center animate-fade-in-up">
                 <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6 text-green-500 animate-[bounce_1s_ease-in-out_1]">
-                   <CheckCircle2 size={40} strokeWidth={3} />
+                  <CheckCircle2 size={40} strokeWidth={3} />
                 </div>
                 <h3 className="text-2xl font-bold text-slate-900 mb-2">Message Sent!</h3>
                 <p className="text-slate-600 mb-8 max-w-xs mx-auto">
                   Thanks for contacting us. We'll analyze your request and get back to you with lightning speed.
                 </p>
-                <button 
-                   onClick={() => setFormStatus('idle')}
-                   className="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-900 rounded-xl font-bold transition-colors text-sm"
+                <button
+                  onClick={() => setFormStatus('idle')}
+                  className="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-900 rounded-xl font-bold transition-colors text-sm"
                 >
-                   Send another message
+                  Send another message
                 </button>
               </div>
             ) : (
@@ -141,7 +151,7 @@ const Contact: React.FC = () => {
                       <option value="Thunder">Thunder (Custom/E-commerce)</option>
                     </select>
                     <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
-                      <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                      <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" /></svg>
                     </div>
                   </div>
                 </div>
