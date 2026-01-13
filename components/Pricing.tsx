@@ -74,25 +74,23 @@ const Pricing: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-8 items-start">
+        <div className="grid lg:grid-cols-3 gap-8">
           {plans.map((plan, index) => (
-            <div key={index} className="group relative">
+            <div key={index} className="group relative h-full">
               {/* Animated Border Background */}
-              <div 
-                className={`absolute -inset-[2px] rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-gradient-to-r ${
-                  plan.highlight 
-                    ? 'from-yellow-400 via-orange-500 to-yellow-400' 
-                    : 'from-blue-400 via-purple-400 to-blue-400'
-                } bg-[length:200%_200%] animate-gradient-xy`}
+              <div
+                className={`absolute -inset-[2px] rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-gradient-to-r ${plan.highlight
+                  ? 'from-yellow-400 via-orange-500 to-yellow-400'
+                  : 'from-blue-400 via-purple-400 to-blue-400'
+                  } bg-[length:200%_200%] animate-gradient-xy`}
               />
-              
+
               {/* Card Content */}
-              <div 
-                className={`relative rounded-3xl p-8 border h-full flex flex-col transition-transform duration-300 group-hover:-translate-y-1 ${
-                   plan.highlight 
-                    ? 'bg-white/90 border-yellow-200 shadow-xl shadow-yellow-500/10' 
-                    : 'glass-card'
-                }`}
+              <div
+                className={`relative rounded-3xl p-8 border h-full flex flex-col transition-transform duration-300 group-hover:-translate-y-1 ${plan.highlight
+                  ? 'bg-white/90 border-yellow-200 shadow-xl shadow-yellow-500/10'
+                  : 'glass-card'
+                  }`}
               >
                 {plan.highlight && (
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-yellow-400 to-orange-500 text-slate-900 text-xs font-bold uppercase tracking-wider rounded-full z-10 shadow-lg shadow-yellow-500/20">
@@ -120,14 +118,13 @@ const Pricing: React.FC = () => {
                   ))}
                 </ul>
 
-                <a 
+                <a
                   href="#contact"
                   onClick={(e) => handleScroll(e, '#contact')}
-                  className={`block w-full py-3 px-6 text-center rounded-xl font-bold transition-all relative overflow-hidden group/btn ${
-                    plan.highlight 
-                      ? 'bg-yellow-400 text-slate-900 shadow-lg shadow-yellow-400/30' 
-                      : 'bg-slate-900 text-white group-hover:bg-slate-800'
-                  }`}
+                  className={`block w-full py-3 px-6 text-center rounded-xl font-bold transition-all relative overflow-hidden group/btn ${plan.highlight
+                    ? 'bg-yellow-400 text-slate-900 shadow-lg shadow-yellow-400/30'
+                    : 'bg-slate-900 text-white group-hover:bg-slate-800'
+                    }`}
                 >
                   <span className="relative z-10">Choose {plan.name}</span>
                   {plan.highlight && <div className="absolute inset-0 bg-white/20 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300" />}

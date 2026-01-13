@@ -49,25 +49,25 @@ const Features: React.FC = () => {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((feature, index) => (
-            <div 
-              key={index} 
+            <div
+              key={index}
               className="group relative p-8 rounded-2xl bg-white/70 border border-white/60 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-yellow-500/10 hover:bg-white overflow-hidden"
             >
               {/* Colorful gradient wash on hover */}
               <div className="absolute inset-0 bg-gradient-to-br from-yellow-50/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-              
+
               {/* Top Border Gradient */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
+              <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
 
               <div className="relative z-10">
                 <div className="w-14 h-14 rounded-xl bg-white border border-slate-100 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-yellow-400/20 group-hover:border-yellow-300 transition-all duration-300">
                   <div className="relative z-10">{feature.icon}</div>
                 </div>
-                
+
                 <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-slate-900 transition-colors">
-                    {feature.title}
+                  {feature.title}
                 </h3>
-                
+
                 <p className="text-slate-600 leading-relaxed group-hover:text-slate-700">
                   {feature.description}
                 </p>
